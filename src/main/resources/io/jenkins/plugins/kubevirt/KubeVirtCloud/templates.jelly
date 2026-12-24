@@ -28,14 +28,10 @@ THE SOFTWARE.
 -->
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout"
          xmlns:t="/lib/hudson" xmlns:f="/lib/form">
-    <l:layout title="${it.name} - ${%VM Templates}"
-              type="${request2.hasParameter('expand') ? 'full-screen' : 'two-column'}">
-      <st:include page="sidepanel.jelly"/>
-
-      <l:main-panel>
+    <l:cloud-subpage cloud="${it}" title="${%VM Templates}">
         <j:choose>
             <j:when test="${not empty it.templates}">
-                <l:app-bar title="${it.name} - ${%VM Templates}">
+                <l:app-bar title="${%VM Templates}" headingLevel="h2">
                     <j:if test="${it.hasManagePermission()}">
                         <a name="newTemplate" class="jenkins-button jenkins-button--primary" href="new">
                             <l:icon src="symbol-add"/>
@@ -101,7 +97,7 @@ THE SOFTWARE.
                 </table>
             </j:when>
             <j:otherwise>
-                <l:app-bar title="${it.name} - ${%VM Templates}"/>
+                <l:app-bar title="${%VM Templates}" headingLevel="h2"/>
                 <j:if test="${it.hasManagePermission()}">
                     <div>
                         <section>
@@ -119,6 +115,5 @@ THE SOFTWARE.
                 </j:if>
             </j:otherwise>
         </j:choose>
-      </l:main-panel>
-    </l:layout>
+    </l:cloud-subpage>
 </j:jelly>
