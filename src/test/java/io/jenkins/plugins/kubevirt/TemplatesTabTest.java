@@ -4,16 +4,11 @@
 
 package io.jenkins.plugins.kubevirt;
 
-import hudson.model.User;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import jenkins.model.Jenkins;
-import jenkins.model.experimentalflags.UserExperimentalFlagsProperty;
 import org.htmlunit.html.DomElement;
 import org.htmlunit.html.HtmlPage;
 import org.jvnet.hudson.test.JenkinsRule;
-import org.jvnet.hudson.test.MockAuthorizationStrategy;
 import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 import org.junit.jupiter.api.Test;
 
@@ -63,13 +58,7 @@ class TemplatesTabTest {
                 null);
         cloud.setTemplates(new ArrayList<>(List.of(template)));
         jenkins.jenkins.clouds.add(cloud);
-        jenkins.jenkins.setSecurityRealm(jenkins.createDummySecurityRealm());
-        jenkins.jenkins.setAuthorizationStrategy(new MockAuthorizationStrategy()
-                .grant(Jenkins.ADMINISTER).everywhere().to("admin"));
-        User.getById("admin", true)
-                .addProperty(new UserExperimentalFlagsProperty(Map.of("new-agent-page.flag", "true")));
-
-        try (JenkinsRule.WebClient wc = jenkins.createWebClient().login("admin")) {
+        try (JenkinsRule.WebClient wc = jenkins.createWebClient()) {
             HtmlPage page = wc.goTo("manage/cloud/test-cloud/");
             DomElement tab = page.querySelectorAll(".jenkins-tabs__tab").stream()
                     .map(DomElement.class::cast)
